@@ -1,24 +1,129 @@
 {
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/blog/scent-for-bubble-tea-singapore",
+      "destination": "https://www.gulugulucravings.com/scent-for-bubble-tea-shops",
+      "permanent": true
+    },
+    {
+      "source": "/blog/scent-for-bubble-tea-singapore/",
+      "destination": "https://www.gulugulucravings.com/scent-for-bubble-tea-shops",
+      "permanent": true
+    },
+    {
+      "source": "/scent-for-bubble-tea-singapore",
+      "destination": "https://www.gulugulucravings.com/scent-for-bubble-tea-shops",
+      "permanent": true
+    },
+    {
+      "source": "/scent-for-bubble-tea-singapore.html",
+      "destination": "https://www.gulugulucravings.com/scent-for-bubble-tea-shops",
+      "permanent": true
+    },
+    {
+      "source": "/blog/scent-for-cafes-singapore",
+      "destination": "https://www.gulugulucravings.com/scent-for-cafes",
+      "permanent": true
+    },
+    {
+      "source": "/blog/scent-for-cafes-singapore/",
+      "destination": "https://www.gulugulucravings.com/scent-for-cafes",
+      "permanent": true
+    },
+    {
+      "source": "/scent-for-cafes-singapore",
+      "destination": "https://www.gulugulucravings.com/scent-for-cafes",
+      "permanent": true
+    },
+    {
+      "source": "/scent-for-cafes-singapore.html",
+      "destination": "https://www.gulugulucravings.com/scent-for-cafes",
+      "permanent": true
+    },
+    {
+      "source": "/blog/best-scent-for-your-shop",
+      "destination": "https://www.gulugulucravings.com/best-scent-for-your-shop",
+      "permanent": true
+    },
+    {
+      "source": "/blog/best-scent-for-your-shop/",
+      "destination": "https://www.gulugulucravings.com/best-scent-for-your-shop",
+      "permanent": true
+    },
+    {
+      "source": "/best-scent-for-your-shop",
+      "destination": "https://www.gulugulucravings.com/best-scent-for-your-shop",
+      "permanent": true
+    },
+    {
+      "source": "/best-scent-for-your-shop.html",
+      "destination": "https://www.gulugulucravings.com/best-scent-for-your-shop",
+      "permanent": true
+    },
+    {
+      "source": "/blog/scent-marketing-worth-it-or-diy",
+      "destination": "https://www.gulugulucravings.com/food-scent-diffuser-vs-diy",
+      "permanent": true
+    },
+    {
+      "source": "/blog/scent-marketing-worth-it-or-diy/",
+      "destination": "https://www.gulugulucravings.com/food-scent-diffuser-vs-diy",
+      "permanent": true
+    },
+    {
+      "source": "/scent-marketing-worth-it-or-diy",
+      "destination": "https://www.gulugulucravings.com/food-scent-diffuser-vs-diy",
+      "permanent": true
+    },
+    {
+      "source": "/scent-marketing-worth-it-or-diy.html",
+      "destination": "https://www.gulugulucravings.com/food-scent-diffuser-vs-diy",
+      "permanent": true
+    }
+  ],
   "rewrites": [
-    { "source": "/blog", "destination": "/blog-index" },
-    { "source": "/blog/scent-marketing-singapore", "destination": "/scent-marketing-singapore" },
-    { "source": "/blog/scent-for-bubble-tea-singapore", "destination": "/scent-for-bubble-tea-singapore" },
-    { "source": "/blog/scent-for-cafes-singapore", "destination": "/scent-for-cafes-singapore" },
-    { "source": "/blog/does-scent-marketing-work", "destination": "/does-scent-marketing-work" },
-    { "source": "/blog/scent-marketing-worth-it-or-diy", "destination": "/scent-marketing-worth-it-or-diy" },
-    { "source": "/blog/best-scent-for-your-shop", "destination": "/best-scent-for-your-shop" }
+    {
+      "source": "/blog",
+      "destination": "/blog-index"
+    },
+    {
+      "source": "/blog/scent-marketing-singapore",
+      "destination": "/scent-marketing-singapore"
+    },
+    {
+      "source": "/blog/does-scent-marketing-work",
+      "destination": "/does-scent-marketing-work"
+    }
   ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains; preload" },
-        { "key": "Permissions-Policy", "value": "geolocation=(), microphone=(), camera=(), payment=()" },
-        { "key": "Content-Security-Policy", "value": "default-src 'self'; base-uri 'self'; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; connect-src 'self' https://formsubmit.co https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; form-action 'self' https://formsubmit.co; frame-ancestors 'self'; upgrade-insecure-requests" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "geolocation=(), microphone=(), camera=(), payment=()"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; base-uri 'self'; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; connect-src 'self' https://formsubmit.co https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; form-action 'self' https://formsubmit.co; frame-ancestors 'self'; upgrade-insecure-requests"
+        }
       ]
     }
   ]
