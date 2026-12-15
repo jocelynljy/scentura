@@ -134,40 +134,57 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   if (form) {
     const out = document.getElementById('form-status');
     const req = [...form.querySelectorAll('[required]')];
+    // pre-select the plan when arriving from a plan button (book.html?plan=Community)
+    try {
+      const want = (new URLSearchParams(location.search).get('plan') || '').trim().toLowerCase();
+      if (want) {
+        const sel = form.querySelector('[name=plan]');
+        const opt = [...sel.options].find((o) => o.text.replace(/\s*\(.*\)\s*$/, '').toLowerCase() === want);
+        if (opt) sel.value = opt.value || opt.text;
+      }
+    } catch (err) { /* ignore */ }
+    const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
     const check = () => {
       let bad = null;
-      req.forEach((f) => { const ok = f.value.trim() !== ''; f.setAttribute('aria-invalid', String(!ok)); if (!ok && !bad) bad = f; });
-      if (bad) { out.textContent = 'Please fill in your name, business, kind of place and how to reach you.'; bad.focus(); return false; }
+      req.forEach((f) => {
+        const v = f.value.trim();
+        const ok = v !== '' && (f.type !== 'email' || emailOk(v));
+        f.setAttribute('aria-invalid', String(!ok)); if (!ok && !bad) bad = f;
+      });
+      if (bad) {
+        out.textContent = bad.type === 'email' && bad.value.trim() ? 'Please check your email address.' : 'Please fill in your name, business, kind of place and email.';
+        bad.focus(); return false;
+      }
       return true;
     };
     req.forEach((f) => f.addEventListener('input', () => { if (f.value.trim()) f.setAttribute('aria-invalid', 'false'); }));
     req.forEach((f) => f.addEventListener('change', () => { if (f.value.trim()) f.setAttribute('aria-invalid', 'false'); }));
     const text = () => {
-      const v = (n) => (form.querySelector('[name=' + n + ']').value || '').trim();
-      return ["Hi Scentura! I'd like to book a scent session.",
+      const v = (n) => ((form.querySelector('[name=' + n + ']') || {}).value || '').trim();
+      return ["Hi Scentura, I'd like to book a scent session.",
         'Name: ' + v('name'), 'Business: ' + v('business'), 'Kind of place: ' + v('space'),
-        v('area') ? 'Area: ' + v('area') : '', 'Plan: ' + v('plan'), 'Reach me at: ' + v('contact'),
+        v('area') ? 'Area: ' + v('area') : '', 'Plan: ' + v('plan'), v('phone') ? 'Phone: ' + v('phone') : '',
         v('message') ? 'Notes: ' + v('message') : ''].filter(Boolean).join('\n');
     };
+    const btn = form.querySelector('button[type=submit]');
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!check()) return;
-      const key = form.querySelector('[name=access_key]').value;
-      if (key && key.indexOf('YOUR_') !== 0) {
-        out.textContent = 'Sending…';
-        try {
-          const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
-          const data = await res.json();
-          if (data.success) { form.reset(); out.textContent = 'Thank you. We’ll be in touch soon.'; return; }
-        } catch (err) { /* fall through to WhatsApp */ }
-      }
-      window.open('https://wa.me/6593418994?text=' + encodeURIComponent(text()), '_blank', 'noopener');
-      out.textContent = 'WhatsApp is opening with your details filled in. Just press send.';
-    });
-    form.querySelector('.bf-mail').addEventListener('click', () => {
-      if (!check()) return;
-      location.href = 'mailto:hello@scentura.space?subject=' + encodeURIComponent('Scent session request') + '&body=' + encodeURIComponent(text());
-      out.textContent = 'Your email app is opening with your details filled in. Just press send.';
+      const name = form.querySelector('[name=business]').value.trim();
+      const subj = form.querySelector('[name=subject]');
+      if (subj && name) subj.value = 'New scent session request · ' + name;
+      btn.disabled = true; out.textContent = 'Sending…';
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+        const data = await res.json();
+        if (data.success) {
+          form.reset();
+          out.textContent = 'Thank you. Your request is in, and we’ll reply by email soon.';
+          btn.disabled = false; return;
+        }
+      } catch (err) { /* fall through */ }
+      btn.disabled = false;
+      out.innerHTML = 'Sorry, that didn’t send. Please <a href="mailto:hello@scentura.space?subject=' + encodeURIComponent('Scent session request') + '&body=' + encodeURIComponent(text()) + '">email us instead</a>, and your details will be filled in for you.';
     });
   }
 
