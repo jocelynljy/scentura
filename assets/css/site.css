@@ -1205,3 +1205,7 @@ html.bk-lock,html.bk-lock body{overflow:hidden}
 .bk-chip span{display:block;padding-left:26px;text-indent:-26px}
 .bk-chip span::before{margin-right:10px}
 .bk-modal:has(.bk-done:not([hidden])) .bk-head,.bk-card:has(.bk-done:not([hidden])) .bk-head{display:none}
+/* per-day price + WhatsApp option */
+.offer-day{font:400 clamp(18px,1.6vw,21px)/1.4 var(--serif);color:var(--wine);margin:-4px 0 6px}
+.bk-wa{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--ink);cursor:pointer;margin:-4px 0 2px;line-height:1.4}
+.bk-wa input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--wine);flex:none}
