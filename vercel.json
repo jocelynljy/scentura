@@ -1,5 +1,6 @@
 {
   "cleanUrls": true,
+  "trailingSlash": false,
   "redirects": [
     {
       "source": "/blog/scent-for-bubble-tea-singapore",
@@ -80,20 +81,66 @@
       "source": "/scent-marketing-worth-it-or-diy.html",
       "destination": "https://www.gulugulucravings.com/food-scent-diffuser-vs-diy",
       "permanent": true
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/blog",
-      "destination": "/blog-index"
     },
     {
-      "source": "/blog/scent-marketing-singapore",
-      "destination": "/scent-marketing-singapore"
+      "source": "/scent-marketing-singapore",
+      "destination": "/blog/scent-marketing-singapore",
+      "permanent": true
     },
     {
-      "source": "/blog/does-scent-marketing-work",
-      "destination": "/does-scent-marketing-work"
+      "source": "/scent-marketing-singapore.html",
+      "destination": "/blog/scent-marketing-singapore",
+      "permanent": true
+    },
+    {
+      "source": "/does-scent-marketing-work",
+      "destination": "/blog/does-scent-marketing-work",
+      "permanent": true
+    },
+    {
+      "source": "/does-scent-marketing-work.html",
+      "destination": "/blog/does-scent-marketing-work",
+      "permanent": true
+    },
+    {
+      "source": "/blog-index",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog-index.html",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/spaces/offices",
+      "destination": "/spaces/workspaces",
+      "permanent": true
+    },
+    {
+      "source": "/spaces/clinics",
+      "destination": "/spaces/salons",
+      "permanent": true
+    },
+    {
+      "source": "/spaces/retail",
+      "destination": "/spaces/shops",
+      "permanent": true
+    },
+    {
+      "source": "/spaces/property",
+      "destination": "/#spaces",
+      "permanent": true
+    },
+    {
+      "source": "/spaces/showrooms",
+      "destination": "/#spaces",
+      "permanent": true
+    },
+    {
+      "source": "/index",
+      "destination": "/",
+      "permanent": true
     }
   ],
   "headers": [
@@ -122,7 +169,25 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; base-uri 'self'; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; connect-src 'self' https://formsubmit.co https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; form-action 'self' https://formsubmit.co; frame-ancestors 'self'; upgrade-insecure-requests"
+          "value": "default-src 'self'; base-uri 'self'; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; connect-src 'self' https://api.web3forms.com https://formsubmit.co https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; form-action 'self' https://api.web3forms.com https://formsubmit.co; frame-ancestors 'self'; upgrade-insecure-requests"
+        }
+      ]
+    },
+    {
+      "source": "/(about_location\\.png|about_recognition\\.png|brownsugar\\.jpg|cake\\.jpg|chocolate_tart\\.jpg|crave\\.jpg|elevate\\-luxury\\.jpg|espresso\\.jpg|evoke\\-mood\\.jpg|evoke\\-mood2\\.jpg|hotchocolate\\.jpg|ice_cream\\.jpg|infra\\-hiding\\.jpg|infra\\-hvac\\.jpg|infra\\-standalone\\.jpg|lib\\-brownie\\.jpg|lib\\-caffe\\-latte\\.jpg|lib\\-coconut\\-mango\\.jpg|lib\\-crisp\\-linen\\.jpg|lib\\-eucalyptus\\-mint\\.jpg|lib\\-grapefruit\\-basil\\.jpg|lib\\-hot\\-chocolate\\.jpg|lib\\-lemongrass\\-sage\\.jpg|lib\\-oud\\-rose\\.jpg|lib\\-peach\\-oolong\\.jpg|lib\\-sandalwood\\-bergamot\\.jpg|lib\\-smoked\\-amber\\.jpg|lib\\-spiced\\-vanilla\\-tobacco\\.jpg|lib\\-vanilla\\-waffle\\.jpg|lib\\-white\\-tea\\-fig\\.jpg|linger\\.jpg|make_air\\.jpg|make_products\\.jpg|make_takeaway\\.jpg|mango\\.jpg|matcha\\.jpg|peach\\.jpg|peachtea\\.jpg|project\\-freshness\\.jpg|remember\\.jpg|sig\\-cafe\\.jpg|sig\\-fresh\\.jpg|sig\\-luxury\\.jpg|sig\\-mood\\.jpg|strawberry\\.jpg|waffles\\.jpg|why_ambient\\.jpg)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
         }
       ]
     }
