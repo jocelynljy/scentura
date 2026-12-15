@@ -43,40 +43,30 @@
 </header>
 <main id="main">
 
-<section class="band">
-<div class="wrap split" style="align-items:flex-start">
-<div class="stack" style="gap:18px">
-<p class="label">Book a scent session</p>
-<h1>Smell your new scent this week.</h1>
-<p class="lede">Tell us about your place. We bring a few scents to you, you pick the one that feels right, and your first gifts can be in your customers’ hands two weeks later.</p>
-<ol class="next book-next"><li><b>Today</b>Send this form. It takes a minute</li><li><b>This week</b>We bring the scents. You pick one</li><li><b>Two weeks later</b>Scent on, first gifts out</li></ol>
-<p class="muted">No charge for the session. You only pay once you’ve picked a scent you love.</p>
-<p class="muted">Rather write your own email? Send it to <a href="mailto:hello@scentura.space">hello@scentura.space</a></p>
-<img class="photo hide-sm" src="assets/img/gift-flatlay.jpg" alt="A gift box, a bottle of scent and a handwritten thank-you card laid out on linen" loading="lazy" width="1248" height="1248" style="aspect-ratio:4/3;object-fit:cover;margin-top:12px">
-</div>
-<form id="book-form" class="linen" style="padding:clamp(24px,3vw,36px)" novalidate>
-<p class="form-h">Your first gift is two weeks away.</p>
+<section class="band bk-page"><div class="wrap">
+<div class="bk-card">
+<div class="bk-head"><img class="bk-seal" src="assets/img/seal.svg" alt="" width="44" height="44"><p class="label">Book a scent session</p><h1 class="bk-title">Smell your new scent before you pay.</h1>
+<ol class="bk-steps"><li><b>Today</b>Send this</li><li><b>Next</b>We bring scents to you</li><li><b>Then</b>Live 2 weeks after you pick</li></ol></div>
+<form class="bk-form" novalidate>
 <input type="hidden" name="access_key" value="5009b59c-3c8d-4fde-8d7d-c14617dddec3">
 <input type="hidden" name="from_name" value="Scentura website">
-<input type="hidden" name="subject" value="New scent session request · scentura.space">
-<input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
-<label>Your name<input name="name" autocomplete="name" required></label>
-<label>Business name<input name="business" autocomplete="organization" required></label>
-<label>Your email<input name="email" type="email" autocomplete="email" required></label>
-<label>Kind of place<select name="space" required><option value="" disabled selected>Choose one</option><option>Pilates &amp; yoga studios</option><option>Boutique hotels</option><option>Salons &amp; spas</option><option>Coworking &amp; offices</option><option>Independent shops</option><option>Clinic</option><option>Something else</option></select></label>
-<label><span>When do you want it live?</span><select name="timing"><option>As soon as possible</option><option>Within a month</option><option>For an opening or event</option><option>Just exploring for now</option></select></label>
-<details class="more-details"><summary>Add more details <span class="lbl-opt">(optional)</span></summary>
-<label><span>Area in Singapore <span class="lbl-opt">(optional)</span></span><input name="area" placeholder="e.g. Tanjong Pagar"></label>
-<label><span>Which plan are you thinking of? <span class="lbl-opt">(optional)</span></span><select name="plan"><option>Not sure yet</option><option>Signature (just the scent)</option><option>Community (scent, gifts and bottles)</option><option>Community Plus</option><option>Custom (several places)</option></select></label>
-<label><span>Phone <span class="lbl-opt">(optional)</span></span><input name="phone" type="tel" autocomplete="tel"></label>
-<label><span>Anything we should know? <span class="lbl-opt">(optional)</span></span><textarea name="message" placeholder="Opening date, number of rooms, best days to visit"></textarea></label>
-</details>
-<button class="btn primary btn-big" type="submit">Book my scent session →</button>
-<p class="muted small-note">Takes a minute. We’ll email you to pick a day.</p>
-<p id="form-status" role="status" class="muted"></p>
+<input type="hidden" name="subject" value="Scentura booking">
+<input type="checkbox" name="botcheck" class="bk-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<input type="hidden" name="At a glance" value="">
+<input type="hidden" name="Looking for" value="">
+<div class="bk-row"><label class="bk-f"><span>Your name</span><input name="name" autocomplete="name" required></label><label class="bk-f"><span>Business name</span><input name="business" autocomplete="organization" required></label></div>
+<div class="bk-row"><label class="bk-f"><span>Email</span><input name="email" type="email" autocomplete="email" inputmode="email" required></label><label class="bk-f"><span>Phone <em>optional</em></span><input name="phone" type="tel" autocomplete="tel" inputmode="tel"></label></div>
+<div class="bk-row"><label class="bk-f"><span>Kind of place</span><select name="space" required><option value="" disabled selected>Choose one</option><option>Pilates &amp; yoga studios</option><option>Boutique hotels</option><option>Salons &amp; spas</option><option>Coworking &amp; offices</option><option>Independent shops</option><option>Clinic</option><option>Something else</option></select></label><label class="bk-f"><span>Area <em>optional</em></span><input name="area" placeholder="e.g. Tanjong Pagar"></label></div>
+<fieldset class="bk-wants"><legend>What are you looking for? <em>tick any</em></legend><div class="bk-chips"><label class="bk-chip"><input type="checkbox" data-want value="A signature scent for my space"><span>A signature scent for my space</span></label><label class="bk-chip"><input type="checkbox" data-want value="Gifts for my regulars or members"><span>Gifts for my regulars or members</span></label><label class="bk-chip"><input type="checkbox" data-want value="Bottles to sell at my counter"><span>Bottles to sell at my counter</span></label><label class="bk-chip"><input type="checkbox" data-want value="Welcome gifts for new members or guests"><span>Welcome gifts for new members or guests</span></label><label class="bk-chip"><input type="checkbox" data-want value="Something for an opening or event"><span>Something for an opening or event</span></label><label class="bk-chip"><input type="checkbox" data-want value="Not sure yet, show me what’s possible"><span>Not sure yet, show me what’s possible</span></label></div></fieldset>
+<label class="bk-f"><span>Anything else? <em>optional</em></span><textarea name="message" rows="2" placeholder="Opening date, number of rooms, best days to visit"></textarea></label>
+<button class="btn primary bk-go" type="submit">Book my scent session <span aria-hidden="true">→</span></button>
+<p class="bk-small">No charge for the session. You only pay once you’ve picked a scent you love.</p>
+<p class="bk-status" role="status" aria-live="polite"></p>
 </form>
+<div class="bk-done" hidden><img src="assets/img/seal-wax.webp" alt="" width="88" height="88"><h3>You’re booked in.</h3><p>We’ll email you shortly to pick a day for your scent session. Get ready to smell your new scent.</p><button type="button" class="btn bk-again">Done</button></div>
 </div>
-</section>
+<p class="bk-alt">Rather write your own email? <a href="mailto:hello@scentura.space">hello@scentura.space</a></p>
+</div></section>
 </main>
 <footer>
 <div class="wrap">
@@ -96,6 +86,7 @@
 <p class="small">© 2026 Scentura · A brand of Ambient Infrastructure Group Pte. Ltd. (UEN 202634987Z) · Born at NUS Enterprise · Singapore</p>
 </div>
 </footer>
+
 <script src="assets/js/site.js"></script>
 </body>
 </html>

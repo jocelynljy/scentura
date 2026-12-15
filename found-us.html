@@ -71,6 +71,28 @@
 <p class="small">© 2026 Scentura · A brand of Ambient Infrastructure Group Pte. Ltd. (UEN 202634987Z) · Born at NUS Enterprise · Singapore</p>
 </div>
 </footer>
+<div class="bk-overlay" id="bk-modal" hidden><div class="bk-modal" role="dialog" aria-modal="true" aria-labelledby="bk-modal-title" data-lenis-prevent>
+<button type="button" class="bk-close" aria-label="Close">×</button>
+<div class="bk-head"><img class="bk-seal" src="assets/img/seal.svg" alt="" width="44" height="44"><p class="label">Book a scent session</p><h2 class="bk-title" id="bk-modal-title">Smell your new scent before you pay.</h2>
+<ol class="bk-steps"><li><b>Today</b>Send this</li><li><b>Next</b>We bring scents to you</li><li><b>Then</b>Live 2 weeks after you pick</li></ol></div>
+<form class="bk-form" novalidate>
+<input type="hidden" name="access_key" value="5009b59c-3c8d-4fde-8d7d-c14617dddec3">
+<input type="hidden" name="from_name" value="Scentura website">
+<input type="hidden" name="subject" value="Scentura booking">
+<input type="checkbox" name="botcheck" class="bk-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<input type="hidden" name="At a glance" value="">
+<input type="hidden" name="Looking for" value="">
+<div class="bk-row"><label class="bk-f"><span>Your name</span><input name="name" autocomplete="name" required></label><label class="bk-f"><span>Business name</span><input name="business" autocomplete="organization" required></label></div>
+<div class="bk-row"><label class="bk-f"><span>Email</span><input name="email" type="email" autocomplete="email" inputmode="email" required></label><label class="bk-f"><span>Phone <em>optional</em></span><input name="phone" type="tel" autocomplete="tel" inputmode="tel"></label></div>
+<div class="bk-row"><label class="bk-f"><span>Kind of place</span><select name="space" required><option value="" disabled selected>Choose one</option><option>Pilates &amp; yoga studios</option><option>Boutique hotels</option><option>Salons &amp; spas</option><option>Coworking &amp; offices</option><option>Independent shops</option><option>Clinic</option><option>Something else</option></select></label><label class="bk-f"><span>Area <em>optional</em></span><input name="area" placeholder="e.g. Tanjong Pagar"></label></div>
+<fieldset class="bk-wants"><legend>What are you looking for? <em>tick any</em></legend><div class="bk-chips"><label class="bk-chip"><input type="checkbox" data-want value="A signature scent for my space"><span>A signature scent for my space</span></label><label class="bk-chip"><input type="checkbox" data-want value="Gifts for my regulars or members"><span>Gifts for my regulars or members</span></label><label class="bk-chip"><input type="checkbox" data-want value="Bottles to sell at my counter"><span>Bottles to sell at my counter</span></label><label class="bk-chip"><input type="checkbox" data-want value="Welcome gifts for new members or guests"><span>Welcome gifts for new members or guests</span></label><label class="bk-chip"><input type="checkbox" data-want value="Something for an opening or event"><span>Something for an opening or event</span></label><label class="bk-chip"><input type="checkbox" data-want value="Not sure yet, show me what’s possible"><span>Not sure yet, show me what’s possible</span></label></div></fieldset>
+<label class="bk-f"><span>Anything else? <em>optional</em></span><textarea name="message" rows="2" placeholder="Opening date, number of rooms, best days to visit"></textarea></label>
+<button class="btn primary bk-go" type="submit">Book my scent session <span aria-hidden="true">→</span></button>
+<p class="bk-small">No charge for the session. You only pay once you’ve picked a scent you love.</p>
+<p class="bk-status" role="status" aria-live="polite"></p>
+</form>
+<div class="bk-done" hidden><img src="assets/img/seal-wax.webp" alt="" width="88" height="88"><h3>You’re booked in.</h3><p>We’ll email you shortly to pick a day for your scent session. Get ready to smell your new scent.</p><button type="button" class="btn bk-again">Done</button></div>
+</div></div>
 <script src="assets/js/site.js"></script>
 </body>
 </html>
