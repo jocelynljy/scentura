@@ -47,7 +47,7 @@ Monthly prices by term: month to month / 3 months / 12 months.
 ## Pages
 
 - [Home](https://scentura.space/): what you get, the gifts, scents, plans and FAQ
-- [Book a scent session](https://scentura.space/book): request a free visit by WhatsApp or email
+- [Book a scent session](https://scentura.space/book): request a free visit with a short form (sent by email)
 
 ## Guides
 
@@ -57,7 +57,7 @@ Monthly prices by term: month to month / 3 months / 12 months.
 
 ## Contact
 
+- Email: hello@scentura.space (preferred; or use the booking form at https://scentura.space/book)
 - WhatsApp: +65 9341 8994
-- Email: hello@scentura.space
 - Company: Ambient Infrastructure Group Pte. Ltd. (UEN 202634987Z), Singapore
 - Sister brand: gulugulu (https://www.gulugulucravings.com), also by Ambient Infrastructure Group, handles food scents for F&B shops. Scentura does not serve F&B.
