@@ -1114,3 +1114,14 @@ footer .sister{color:#DCD2C4;font-size:14px;margin:28px 0 8px}footer .sister a{c
 .sc-d{font-size:15px;color:var(--muted)}
 .sc-go{font-weight:600;color:var(--gg-ink);white-space:nowrap}
 @media (max-width:700px){.sister-card{grid-template-columns:1fr;gap:14px;padding:0 0 18px}.sc-logo{width:100%;height:auto;padding:16px 0;flex-direction:row;gap:10px;font-size:22px}.sc-logo img{width:44px;height:44px}.sc-body,.sc-go{padding:0 18px}.sc-t{font-size:21px}}
+/* ===== booking page CTA ===== */
+.form-h{font:400 clamp(24px,2.4vw,30px)/1.2 var(--serif);color:var(--wine);margin:0 0 6px}
+.btn-big{width:100%;min-height:56px;font-size:17px;justify-content:center}
+.book-next{margin:6px 0 0}
+.more-details{border-top:1px solid var(--line);padding-top:14px;margin-top:4px}
+.more-details summary{cursor:pointer;font-weight:600;font-size:15px;color:var(--wine);list-style:none;padding:4px 0 10px}
+.more-details summary::-webkit-details-marker{display:none}
+.more-details summary::before{content:"+ "}
+.more-details[open] summary::before{content:"− "}
+.more-details label{margin-top:12px}
+@media (max-width:760px){.book-next li{padding:10px 0}.book-next{margin:0}}
