@@ -130,63 +130,107 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   }
 
   // Booking form: sends via WhatsApp or email (or Web3Forms once a key is added)
-  const form = document.getElementById('book-form');
-  if (form) {
-    const out = document.getElementById('form-status');
+  // ===== Booking: pop-up + form (sends to email via Web3Forms) =====
+  const WANT_MAP = { signature: [0], community: [0, 1, 2], 'community plus': [0, 1, 2], custom: [0, 1], 'welcome kit': [0, 3] };
+  const tickFor = (f, plan) => {
+    const boxes = [...f.querySelectorAll('[data-want]')];
+    (WANT_MAP[(plan || '').trim().toLowerCase()] || []).forEach((i) => { if (boxes[i]) boxes[i].checked = true; });
+  };
+  const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+  document.querySelectorAll('.bk-form').forEach((form) => {
+    const out = form.querySelector('.bk-status');
+    const btn = form.querySelector('.bk-go');
+    const done = form.parentElement.querySelector('.bk-done');
     const req = [...form.querySelectorAll('[required]')];
-    // pre-select the plan when arriving from a plan button (book.html?plan=Community)
-    try {
-      const want = (new URLSearchParams(location.search).get('plan') || '').trim().toLowerCase();
-      if (want) {
-        const sel = form.querySelector('[name=plan]');
-        const opt = [...sel.options].find((o) => o.text.replace(/\s*\(.*\)\s*$/, '').toLowerCase() === want);
-        if (opt) sel.value = opt.value || opt.text;
-        if (opt) { const d = form.querySelector('.more-details'); if (d) d.open = true; }
-      }
-    } catch (err) { /* ignore */ }
-    const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    const v = (n) => ((form.querySelector('[name="' + n + '"]') || {}).value || '').trim();
+    req.forEach((f) => ['input', 'change'].forEach((ev) => f.addEventListener(ev, () => { if (f.value.trim()) f.removeAttribute('aria-invalid'); })));
     const check = () => {
       let bad = null;
       req.forEach((f) => {
-        const v = f.value.trim();
-        const ok = v !== '' && (f.type !== 'email' || emailOk(v));
-        f.setAttribute('aria-invalid', String(!ok)); if (!ok && !bad) bad = f;
+        const val = f.value.trim(); const ok = val !== '' && (f.type !== 'email' || emailOk(val));
+        if (ok) f.removeAttribute('aria-invalid'); else { f.setAttribute('aria-invalid', 'true'); if (!bad) bad = f; }
       });
-      if (bad) {
-        out.textContent = bad.type === 'email' && bad.value.trim() ? 'Please check your email address.' : 'Please fill in your name, business, kind of place and email.';
-        bad.focus(); return false;
-      }
-      return true;
+      if (bad) { out.textContent = bad.type === 'email' && bad.value.trim() ? 'Please check your email address.' : 'Please fill in your name, business, email and kind of place.'; bad.focus(); }
+      return !bad;
     };
-    req.forEach((f) => f.addEventListener('input', () => { if (f.value.trim()) f.setAttribute('aria-invalid', 'false'); }));
-    req.forEach((f) => f.addEventListener('change', () => { if (f.value.trim()) f.setAttribute('aria-invalid', 'false'); }));
-    const text = () => {
-      const v = (n) => ((form.querySelector('[name=' + n + ']') || {}).value || '').trim();
-      return ["Hi Scentura, I'd like to book a scent session.",
-        'Name: ' + v('name'), 'Business: ' + v('business'), 'Kind of place: ' + v('space'),
-        v('area') ? 'Area: ' + v('area') : '', 'Plan: ' + v('plan'), 'Timing: ' + v('timing'), v('phone') ? 'Phone: ' + v('phone') : '',
-        v('message') ? 'Notes: ' + v('message') : ''].filter(Boolean).join('\n');
-    };
-    const btn = form.querySelector('button[type=submit]');
+    const text = () => ["Hi Scentura, I'd like to book a scent session.", 'Name: ' + v('name'), 'Business: ' + v('business'), 'Kind of place: ' + v('space'),
+      v('area') ? 'Area: ' + v('area') : '', 'Looking for: ' + (v('Looking for') || 'not said'), v('phone') ? 'Phone: ' + v('phone') : '', v('message') ? 'Notes: ' + v('message') : ''].filter(Boolean).join('\n');
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!check()) return;
-      const name = form.querySelector('[name=business]').value.trim();
-      const subj = form.querySelector('[name=subject]');
-      if (subj && name) subj.value = 'New scent session request · ' + name;
-      btn.disabled = true; out.textContent = 'Sending…';
+      const wants = [...form.querySelectorAll('[data-want]:checked')].map((c) => c.value);
+      form.querySelector('[name="Looking for"]').value = wants.join(', ');
+      const biz = v('business'), who = v('name'), kind = v('space'), area = v('area');
+      form.querySelector('[name=subject]').value = 'Scentura booking: ' + biz + ' · ' + kind + (area ? ' · ' + area : '');
+      form.querySelector('[name=from_name]').value = who + ' (' + biz + ') via scentura.space';
+      form.querySelector('[name="At a glance"]').value = [who + ' from ' + biz, kind, area, wants.length ? 'Looking for: ' + wants.join(', ') : '', v('email'), v('phone')].filter(Boolean).join(' · ');
+      btn.disabled = true; btn.classList.add('is-sending'); out.textContent = 'Sending…';
       try {
         const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
         const data = await res.json();
         if (data.success) {
-          form.reset();
-          out.textContent = 'You’re booked in! We’ll email you shortly to pick a day for your scent session.';
-          btn.disabled = false; return;
+          form.reset(); out.textContent = ''; btn.disabled = false; btn.classList.remove('is-sending');
+          if (done) { form.hidden = true; done.hidden = false; const h = done.querySelector('h3'); if (h) { h.tabIndex = -1; h.focus(); } }
+          else out.textContent = 'You’re booked in! We’ll email you shortly to pick a day.';
+          if (window.gtag) window.gtag('event', 'generate_lead', { method: 'booking_form' });
+          return;
         }
       } catch (err) { /* fall through */ }
-      btn.disabled = false;
-      out.innerHTML = 'Sorry, that didn’t send. Please <a href="mailto:hello@scentura.space?subject=' + encodeURIComponent('Scent session request') + '&body=' + encodeURIComponent(text()) + '">email us instead</a>, and your details will be filled in for you.';
+      btn.disabled = false; btn.classList.remove('is-sending');
+      out.innerHTML = 'Sorry, that didn’t send. Please <a href="mailto:hello@scentura.space?subject=' + encodeURIComponent('Scent session request') + '&body=' + encodeURIComponent(text()) + '">email us instead</a>. Your details will be filled in for you.';
     });
+    if (done) done.querySelector('.bk-again').addEventListener('click', () => {
+      done.hidden = true; form.hidden = false;
+      const modal = form.closest('.bk-overlay'); if (modal) closeBk();
+    });
+    // booking page: tick from ?plan=
+    if (!form.closest('.bk-overlay')) { try { tickFor(form, new URLSearchParams(location.search).get('plan')); } catch (err) {} }
+  });
+
+  const bk = document.getElementById('bk-modal');
+  let lastFocus = null;
+  function openBk(plan) {
+    if (!bk) return false;
+    const f = bk.querySelector('.bk-form');
+    if (plan) { f.querySelectorAll('[data-want]').forEach((c) => { c.checked = false; }); tickFor(f, plan); }
+    lastFocus = document.activeElement;
+    bk.hidden = false; requestAnimationFrame(() => bk.classList.add('open'));
+    document.documentElement.classList.add('bk-lock');
+    if (window.__lenis) window.__lenis.stop();
+    setTimeout(() => { const first = bk.querySelector('input[name=name]'); if (first && matchMedia('(pointer: fine)').matches) first.focus(); else bk.querySelector('.bk-close').focus(); }, 60);
+    return true;
+  }
+  function closeBk() {
+    if (!bk || bk.hidden) return;
+    bk.classList.remove('open');
+    document.documentElement.classList.remove('bk-lock');
+    if (window.__lenis) window.__lenis.start();
+    setTimeout(() => { bk.hidden = true; const d = bk.querySelector('.bk-done'); if (d && !d.hidden) { d.hidden = true; bk.querySelector('.bk-form').hidden = false; } }, 250);
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  if (bk) {
+    bk.querySelector('.bk-close').addEventListener('click', closeBk);
+    bk.addEventListener('mousedown', (e) => { if (e.target === bk) closeBk(); });
+    document.addEventListener('keydown', (e) => {
+      if (bk.hidden) return;
+      if (e.key === 'Escape') closeBk();
+      if (e.key === 'Tab') {
+        const f = [...bk.querySelectorAll('button, input:not([type=hidden]):not(.bk-hp), select, textarea, a[href]')].filter((x) => x.offsetParent !== null);
+        if (!f.length) return; const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href]'); if (!a) return;
+      const href = a.getAttribute('href') || '';
+      if (!/(^|\/)book(\.html)?(\?|#|$)/.test(href)) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      let plan = ''; try { plan = new URL(href, location.href).searchParams.get('plan') || ''; } catch (err) {}
+      e.preventDefault(); openBk(plan);
+      const nav = document.getElementById('nav'); if (nav && nav.classList.contains('open')) { const mb = document.querySelector('.menu-btn'); if (mb) mb.click(); }
+    });
+    if (location.hash === '#book') openBk('');
   }
 
   // ===== Motion & interaction (only when the visitor allows motion) =====

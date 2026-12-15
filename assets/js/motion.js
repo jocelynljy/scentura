@@ -3,7 +3,7 @@
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var phone = matchMedia('(max-width: 760px)').matches;
   if (!phone && window.Lenis) {
-    var lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
+    var lenis = new Lenis({ lerp: 0.09, smoothWheel: true }); window.__lenis = lenis;
     (function raf(t){ lenis.raf(t); requestAnimationFrame(raf); })(0);
     document.querySelectorAll('a[href^="#"]').forEach(function(a){
       a.addEventListener('click', function(ev){
