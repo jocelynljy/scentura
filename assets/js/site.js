@@ -141,6 +141,7 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
         const sel = form.querySelector('[name=plan]');
         const opt = [...sel.options].find((o) => o.text.replace(/\s*\(.*\)\s*$/, '').toLowerCase() === want);
         if (opt) sel.value = opt.value || opt.text;
+        if (opt) { const d = form.querySelector('.more-details'); if (d) d.open = true; }
       }
     } catch (err) { /* ignore */ }
     const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
@@ -163,7 +164,7 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
       const v = (n) => ((form.querySelector('[name=' + n + ']') || {}).value || '').trim();
       return ["Hi Scentura, I'd like to book a scent session.",
         'Name: ' + v('name'), 'Business: ' + v('business'), 'Kind of place: ' + v('space'),
-        v('area') ? 'Area: ' + v('area') : '', 'Plan: ' + v('plan'), v('phone') ? 'Phone: ' + v('phone') : '',
+        v('area') ? 'Area: ' + v('area') : '', 'Plan: ' + v('plan'), 'Timing: ' + v('timing'), v('phone') ? 'Phone: ' + v('phone') : '',
         v('message') ? 'Notes: ' + v('message') : ''].filter(Boolean).join('\n');
     };
     const btn = form.querySelector('button[type=submit]');
@@ -179,7 +180,7 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
         const data = await res.json();
         if (data.success) {
           form.reset();
-          out.textContent = 'Thank you. Your request is in, and we’ll reply by email soon.';
+          out.textContent = 'You’re booked in! We’ll email you shortly to pick a day for your scent session.';
           btn.disabled = false; return;
         }
       } catch (err) { /* fall through */ }
