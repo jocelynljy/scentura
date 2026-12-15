@@ -47,27 +47,32 @@
 <div class="wrap split" style="align-items:flex-start">
 <div class="stack" style="gap:18px">
 <p class="label">Book a scent session</p>
-<h1>We’ll bring the scents to you.</h1>
-<p class="lede">Tell us a little about your place. We’ll bring a few scents for you to smell in your own space. It’s free, and you only pay once you’ve picked one you like.</p>
-<ul class="ticks"><li>We bring the scents to your place</li><li>Free, with nothing to sign</li><li>You only pay once you’ve picked one</li></ul>
+<h1>Smell your new scent this week.</h1>
+<p class="lede">Tell us about your place. We bring a few scents to you, you pick the one that feels right, and your first gifts can be in your customers’ hands two weeks later.</p>
+<ol class="next book-next"><li><b>Today</b>Send this form. It takes a minute</li><li><b>This week</b>We bring the scents. You pick one</li><li><b>Two weeks later</b>Scent on, first gifts out</li></ol>
+<p class="muted">No charge for the session. You only pay once you’ve picked a scent you love.</p>
 <p class="muted">Rather write your own email? Send it to <a href="mailto:hello@scentura.space">hello@scentura.space</a></p>
 <img class="photo hide-sm" src="assets/img/gift-flatlay.jpg" alt="A gift box, a bottle of scent and a handwritten thank-you card laid out on linen" loading="lazy" width="1248" height="1248" style="aspect-ratio:4/3;object-fit:cover;margin-top:12px">
 </div>
 <form id="book-form" class="linen" style="padding:clamp(24px,3vw,36px)" novalidate>
+<p class="form-h">Your first gift is two weeks away.</p>
 <input type="hidden" name="access_key" value="5009b59c-3c8d-4fde-8d7d-c14617dddec3">
 <input type="hidden" name="from_name" value="Scentura website">
 <input type="hidden" name="subject" value="New scent session request · scentura.space">
 <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
 <label>Your name<input name="name" autocomplete="name" required></label>
 <label>Business name<input name="business" autocomplete="organization" required></label>
+<label>Your email<input name="email" type="email" autocomplete="email" required></label>
 <label>Kind of place<select name="space" required><option value="" disabled selected>Choose one</option><option>Pilates &amp; yoga studios</option><option>Boutique hotels</option><option>Salons &amp; spas</option><option>Coworking &amp; offices</option><option>Independent shops</option><option>Clinic</option><option>Something else</option></select></label>
+<label><span>When do you want it live?</span><select name="timing"><option>As soon as possible</option><option>Within a month</option><option>For an opening or event</option><option>Just exploring for now</option></select></label>
+<details class="more-details"><summary>Add more details <span class="lbl-opt">(optional)</span></summary>
 <label><span>Area in Singapore <span class="lbl-opt">(optional)</span></span><input name="area" placeholder="e.g. Tanjong Pagar"></label>
 <label><span>Which plan are you thinking of? <span class="lbl-opt">(optional)</span></span><select name="plan"><option>Not sure yet</option><option>Signature (just the scent)</option><option>Community (scent, gifts and bottles)</option><option>Community Plus</option><option>Custom (several places)</option></select></label>
-<label>Your email<input name="email" type="email" autocomplete="email" required></label>
 <label><span>Phone <span class="lbl-opt">(optional)</span></span><input name="phone" type="tel" autocomplete="tel"></label>
 <label><span>Anything we should know? <span class="lbl-opt">(optional)</span></span><textarea name="message" placeholder="Opening date, number of rooms, best days to visit"></textarea></label>
-<button class="btn primary" type="submit">Send my request</button>
-<p class="muted small-note">It comes straight to our inbox, and we reply by email.</p>
+</details>
+<button class="btn primary btn-big" type="submit">Book my scent session →</button>
+<p class="muted small-note">Takes a minute. We’ll email you to pick a day.</p>
 <p id="form-status" role="status" class="muted"></p>
 </form>
 </div>
