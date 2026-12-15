@@ -103,7 +103,7 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
         h += '<div class="label">Your scent</div><div class="result"><div class="q">' + esc(sc.name) + '</div>' +
           '<div>' + esc(sc.feels) + '</div><div class="notes">' + esc(sc.notes) + '</div>' +
           '<div class="muted">For a ' + esc(sp.name.toLowerCase()) + ' that should feel ' + st.feel.toLowerCase() + '. ' + esc(sz.note) + ' We\'ll also bring ' + esc(alt.name) + ' to compare.</div></div>' +
-          '<a class="btn primary" href="https://wa.me/' + WA + '?text=' + encodeURIComponent(msg) + '" target="_blank" rel="noopener">Book a scent session on WhatsApp →</a>' +
+          '<a class="btn primary" href="book.html?plan=' + encodeURIComponent(sz.plan) + '&note=' + encodeURIComponent('From the scent quiz: ' + sp.name + ', should feel ' + st.feel.toLowerCase() + '. Liked ' + sc.name + ' (also bring ' + alt.name + ').') + '">Book a scent session →</a>' +
           '<a class="link" href="spaces/' + sp.id + '.html">See how it works for your place</a>' +
           '<button type="button" class="back" data-a="restart">Start again</button>';
       }
@@ -150,6 +150,8 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
         const val = f.value.trim(); const ok = val !== '' && (f.type !== 'email' || emailOk(val));
         if (ok) f.removeAttribute('aria-invalid'); else { f.setAttribute('aria-invalid', 'true'); if (!bad) bad = f; }
       });
+      const wa = form.querySelector('[name="WhatsApp me"]'), ph = form.querySelector('[name=phone]');
+      if (!bad && wa && wa.checked && !ph.value.trim()) { ph.setAttribute('aria-invalid', 'true'); out.textContent = 'Add your number so we can WhatsApp you.'; ph.focus(); return false; }
       if (bad) { out.textContent = bad.type === 'email' && bad.value.trim() ? 'Please check your email address.' : 'Please fill in your name, business, email and kind of place.'; bad.focus(); }
       return !bad;
     };
@@ -163,13 +165,16 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
       const biz = v('business'), who = v('name'), kind = v('space'), area = v('area');
       form.querySelector('[name=subject]').value = 'Scentura booking: ' + biz + ' · ' + kind + (area ? ' · ' + area : '');
       form.querySelector('[name=from_name]').value = who + ' (' + biz + ') via scentura.space';
-      form.querySelector('[name="At a glance"]').value = [who + ' from ' + biz, kind, area, wants.length ? 'Looking for: ' + wants.join(', ') : '', v('email'), v('phone')].filter(Boolean).join(' · ');
+      form.querySelector('[name="At a glance"]').value = [who + ' from ' + biz, kind, area, wants.length ? 'Looking for: ' + wants.join(', ') : '', (form.querySelector('[name="WhatsApp me"]') || {}).checked ? 'Prefers WhatsApp: ' + v('phone') : v('email'), (form.querySelector('[name="WhatsApp me"]') || {}).checked ? v('email') : v('phone')].filter(Boolean).join(' · ');
       btn.disabled = true; btn.classList.add('is-sending'); out.textContent = 'Sending…';
       try {
         const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
         const data = await res.json();
         if (data.success) {
-          form.reset(); out.textContent = ''; btn.disabled = false; btn.classList.remove('is-sending');
+          out.textContent = ''; btn.disabled = false; btn.classList.remove('is-sending');
+          const viaWa = !!(form.querySelector('[name="WhatsApp me"]') || {}).checked;
+          if (done) { const dp = done.querySelector('p'); if (dp) dp.textContent = viaWa ? 'We’ll message you on WhatsApp shortly to pick a day for your scent session. A copy of your details is in our inbox too.' : 'We’ll email you shortly to pick a day for your scent session. Get ready to smell your new scent.'; }
+          form.reset();
           if (done) { form.hidden = true; done.hidden = false; const h = done.querySelector('h3'); if (h) { h.tabIndex = -1; h.focus(); } }
           else out.textContent = 'You’re booked in! We’ll email you shortly to pick a day.';
           if (window.gtag) window.gtag('event', 'generate_lead', { method: 'booking_form' });
@@ -184,14 +189,15 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
       const modal = form.closest('.bk-overlay'); if (modal) closeBk();
     });
     // booking page: tick from ?plan=
-    if (!form.closest('.bk-overlay')) { try { tickFor(form, new URLSearchParams(location.search).get('plan')); } catch (err) {} }
+    if (!form.closest('.bk-overlay')) { try { const q = new URLSearchParams(location.search); tickFor(form, q.get('plan')); const n = q.get('note'); if (n) form.querySelector('[name=message]').value = n; } catch (err) {} }
   });
 
   const bk = document.getElementById('bk-modal');
   let lastFocus = null;
-  function openBk(plan) {
+  function openBk(plan, note) {
     if (!bk) return false;
     const f = bk.querySelector('.bk-form');
+    if (note) { const t = f.querySelector('[name=message]'); if (t && !t.value) t.value = note; }
     if (plan) { f.querySelectorAll('[data-want]').forEach((c) => { c.checked = false; }); tickFor(f, plan); }
     lastFocus = document.activeElement;
     bk.hidden = false; requestAnimationFrame(() => bk.classList.add('open'));
@@ -226,8 +232,8 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
       const href = a.getAttribute('href') || '';
       if (!/(^|\/)book(\.html)?(\?|#|$)/.test(href)) return;
       if (e.metaKey || e.ctrlKey || e.shiftKey) return;
-      let plan = ''; try { plan = new URL(href, location.href).searchParams.get('plan') || ''; } catch (err) {}
-      e.preventDefault(); openBk(plan);
+      let plan = '', note = ''; try { const u = new URL(href, location.href); plan = u.searchParams.get('plan') || ''; note = u.searchParams.get('note') || ''; } catch (err) {}
+      e.preventDefault(); openBk(plan, note);
       const nav = document.getElementById('nav'); if (nav && nav.classList.contains('open')) { const mb = document.querySelector('.menu-btn'); if (mb) mb.click(); }
     });
     if (location.hash === '#book') openBk('');
@@ -412,7 +418,8 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
         'Save S$120 over 3 months. S$' + f(m * 3) + ', paid upfront.',
         'Save S$840 over 12 months, plus a free birthday edition. S$' + f(m * 12) + ', paid upfront.'][term];
       $('o-spot-line').textContent = 'Your own scent, with ' + spots + ', refilled for you';
-      $('r-cta').href = 'https://wa.me/6593418994?text=' + encodeURIComponent("Hi Scentura! I'd like to try a scent for my place (" + spots + "). I'm interested in the Community plan, " + TERMN[term] + ".");
+      $('r-cta').href = 'book.html?plan=Community&note=' + encodeURIComponent('Interested in Community, ' + TERMN[term] + ', ' + spots + '.');
+      const od = $('o-day'); if (od) od.textContent = 'That’s about S$' + (m * 12 / 365).toFixed(2) + ' a day.';
     };
     redraw = draw;
     off.querySelectorAll('.b-pm').forEach((b) => b.addEventListener('click', () => { sp = Math.min(6, Math.max(1, sp + Number(b.dataset.d))); draw(); }));
