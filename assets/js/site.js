@@ -419,7 +419,7 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
         'Save S$840 over 12 months, plus a free birthday edition. S$' + f(m * 12) + ', paid upfront.'][term];
       $('o-spot-line').textContent = 'Your own scent, with ' + spots + ', refilled for you';
       $('r-cta').href = 'book.html?plan=Community&note=' + encodeURIComponent('Interested in Community, ' + TERMN[term] + ', ' + spots + '.');
-      const od = $('o-day'); if (od) od.textContent = 'That’s about S$' + (m * 12 / 365).toFixed(2) + ' a day.';
+      const od = $('o-day'); if (od) od.textContent = 'That’s about S$' + Math.round(m * 12 / 365) + ' a day.';
     };
     redraw = draw;
     off.querySelectorAll('.b-pm').forEach((b) => b.addEventListener('click', () => { sp = Math.min(6, Math.max(1, sp + Number(b.dataset.d))); draw(); }));
